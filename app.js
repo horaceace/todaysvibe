@@ -439,28 +439,61 @@ function reveal(ev) {
   }, 320);
 }
 
-function share() {
+async function share() {
   if (!vibe) return;
   const dataUrl = makeShareImage(vibe);
-  const text = vibeShareText(vibe);
+  const shareUrl = new URL(window.location.href);
+  shareUrl.searchParams.set("from", "share");
+  const text = `${vibeShareText(vibe)}\n${shareUrl.toString()}`;
+
+  let blob = null;
+  try {
+    blob = await (await fetch(dataUrl)).blob();
+  } catch (_) {
+    blob = null;
+  }
+
+  if (blob && navigator.clipboard && window.ClipboardItem) {
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          [blob.type || "image/png"]: blob,
+          "text/plain": new Blob([text], { type: "text/plain" })
+        })
+      ]);
+      if (dom.copyHint) {
+        dom.copyHint.textContent = "Image copied";
+        dom.copyHint.classList.add("is-on");
+        setTimeout(() => {
+          if (dom.copyHint) {
+            dom.copyHint.textContent = "Tap text to copy";
+            dom.copyHint.classList.remove("is-on");
+          }
+        }, 1600);
+      }
+    } catch (_) {
+      // fall through to share/download
+    }
+  }
 
   if (navigator.share && navigator.canShare) {
-    fetch(dataUrl)
-      .then((r) => r.blob())
-      .then((blob) => {
-        const file = new File([blob], `todaysvibe-${vibe.date}.png`, { type: "image/png" });
-        const payload = {
-          title: "Today's Vibe",
-          text,
-          files: [file]
-        };
-        if (navigator.canShare(payload)) return navigator.share(payload);
-        download(dataUrl);
-      })
-      .catch(() => download(dataUrl));
-  } else {
-    download(dataUrl);
+    try {
+      const file = blob
+        ? new File([blob], `todaysvibe-${vibe.date}.png`, { type: "image/png" })
+        : null;
+      const payload = file
+        ? { title: "Today's Vibe", text, files: [file], url: shareUrl.toString() }
+        : { title: "Today's Vibe", text, url: shareUrl.toString() };
+      if (navigator.canShare(payload)) {
+        await navigator.share(payload);
+        return;
+      }
+    } catch (_) {
+      // user cancel or unsupported
+    }
   }
+
+  download(dataUrl);
 }
 
 async function copyShareText(fromEl) {

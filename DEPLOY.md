@@ -23,13 +23,13 @@
 1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Pages** → **Connect to Git**
 2. Select `horaceace/todaysvibe` from the repository list
 3. Configure build settings:
-   - **Production branch**: `main`
+   - **Production branch**: `master`
    - **Build command**: _(leave empty)_
    - **Build output directory**: `/`
    - **Framework preset**: _None_
 4. Click **Save and Deploy**
 
-Every `git push` to main triggers an automatic deploy.
+Every `git push` to master triggers an automatic deploy.
 
 ### Option B: Manual deploy via Wrangler CLI
 
@@ -41,13 +41,13 @@ npm install -g wrangler
 npx wrangler login
 
 # Deploy
-npx wrangler pages deploy . --project-name=todaysvibe --branch=main
+npx wrangler pages deploy . --project-name=todaysvibe --branch=master
 ```
 
 If the project doesn't exist yet:
 
 ```bash
-npx wrangler pages project create todaysvibe --production-branch=main
+npx wrangler pages project create todaysvibe --production-branch=master
 ```
 
 Then re-run the deploy command.

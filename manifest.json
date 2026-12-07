@@ -1,0 +1,17 @@
+{
+  "name": "Today's Vibe",
+  "short_name": "Vibe",
+  "description": "One drop a day — your personal daily vibe.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#1c1917",
+  "icons": [
+    {
+      "src": "/og.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
