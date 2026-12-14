@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Today's Vibe — Daily color, word &amp; personal vibe</title>
-  <meta name="description" content="One drop a day. Get your personal daily vibe: a color, a word, Peak &amp; Soft scores, and a do / don't. Free, private, no signup.">
+  <meta name="description" content="Daily color, word & personal vibe on todaysvibe.today. Free Peak & Soft drop for today—no account, share as image.">
 
   <meta property="og:title" content="Today's Vibe — Daily color, word &amp; personal vibe">
   <meta property="og:description" content="One drop a day. Reveal your color, word, and personal vibe. Share your day in one tap.">
@@ -21,6 +21,8 @@
   <link rel="canonical" href="https://todaysvibe.today/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>●</text></svg>">
   <meta name="theme-color" content="#0a0a0a" id="theme-meta">
+  <meta name="google-adsense-account" content="ca-pub-2312987338407116">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2312987338407116" crossorigin="anonymous"></script>
 
   <script type="application/ld+json">
   {
@@ -30,7 +32,7 @@
         "@type": "WebSite",
         "name": "Today's Vibe",
         "url": "https://todaysvibe.today/",
-        "description": "One drop a day. Reveal your personal daily vibe — color, word, Peak & Soft, do and don't.",
+        "description": "Daily color and word on todaysvibe.today — a free personal vibe drop with Peak & Soft prompts. No account required.",
         "inLanguage": "en"
       },
       {
@@ -55,9 +57,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=12">
-  <script src="data.js?v=12" defer></script>
-  <script src="app.js?v=12" defer></script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script src="data.js?v=15" defer></script>
+  <script src="app.js?v=15" defer></script>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#1c1917" />
 </head>
@@ -67,6 +69,26 @@
   <div class="noise" aria-hidden="true"></div>
 
   <main id="app">
+
+    <!-- Crawlable product intro (visible to search engines; keeps interactive UI) -->
+    <section id="about-vibe" class="seo-panel" aria-label="About Today's Vibe">
+      <div class="seo-panel__inner">
+        <p class="seo-kicker">todaysvibe.today</p>
+        <h2 class="seo-title">Daily color, word &amp; personal vibe</h2>
+        <p class="seo-lead">Today’s Vibe is a free daily drop: one color, one word, and a short Peak &amp; Soft reading for the day. Tap <strong>Drop today</strong> to reveal today’s vibe, copy the text, or share an image. There is no account and no feed—just today’s color and word on todaysvibe.today.</p>
+        <ul class="seo-list">
+          <li><strong>One color + one word</strong> generated for the calendar day</li>
+          <li><strong>Peak &amp; Soft</strong> prompts you can copy or share</li>
+          <li><strong>Share image</strong> for social posts without signing up</li>
+        </ul>
+        <p class="seo-links">
+          <a href="/about">How it works</a>
+          <a href="/faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+        </p>
+      </div>
+    </section>
+
 
     <!-- COVER: dark void + massive type -->
     <section id="cover" class="stage stage--cover">
@@ -87,6 +109,7 @@
           <span>Drop today</span>
         </button>
         <p class="cover-note">one color · one word · one day</p>
+        <p class="site-legal"><a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a></p>
       </div>
     </section>
 
@@ -128,6 +151,18 @@
         <button type="button" id="share-btn" class="share-btn">Share image</button>
         <ul class="history" id="history" hidden></ul>
         <p class="drop-next" id="drop-next">Next drop in <span id="countdown">--:--:--</span></p>
+        <p class="site-legal"><a href="/privacy">Privacy</a></p>
+      <div class="vibe-ad" id="vibe-ad" aria-label="Advertisement">
+        <ins class="adsbygoogle"
+             style="display:block;min-height:90px"
+             data-ad-client="ca-pub-2312987338407116"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+
       </footer>
     </section>
 
